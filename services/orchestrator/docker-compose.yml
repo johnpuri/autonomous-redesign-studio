@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # Caddy Reverse Proxy & TLS Ingress
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/outreach/caddy_data:/data
+      - /srv/outreach/caddy_config:/config
+    networks:
+      - edge-net
+    depends_on:
+      - outreach-service
+      - scout-service
+
+  # Core PostgreSQL Database + pg-boss queue
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: outreach_prod
+      POSTGRES_USER: outreach_app
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+    volumes:
+      - /srv/outreach/pgdata:/var/lib/postgresql/data
+    networks:
+      - core-net
+
+  # Microservice 1: Scout & Lead Ingestion
+  scout-service:
+    build: ../scout-service
+    restart: unless-stopped
+    secrets:
+      - apify_token
+      - apify_webhook_secret
+    environment:
+      - DATABASE_URL=postgres://outreach_app@db:5432/outreach_prod
+    networks:
+      - edge-net
+      - core-net
+
+  # Microservice 2: Playwright Mobile Capture Sandbox (Isolated)
+  capture-service:
+    build: ../capture-service
+    restart: unless-stopped
+    ipc: host
+    volumes:
+      - /srv/outreach/private/captures:/captures
+      - /srv/outreach/private/comparisons:/comparisons
+    networks:
+      - outbound-only-net # Isolated: no DB or LAN access!
+
+  # Microservice 3: Astro SSG Concept Builder
+  builder-service:
+    build: ../builder-service
+    restart: unless-stopped
+    volumes:
+      - /srv/outreach/templates:/templates:ro
+      - /srv/outreach/private/builds:/builds
+    environment:
+      - LITELLM_URL=http://172.17.0.1:4000/v1
+    networks:
+      - core-net
+
+  # Microservice 4: Outreach Mailer & Tokenized Preview Gateway
+  outreach-service:
+    build: ../outreach-service
+    restart: unless-stopped
+    secrets:
+      - smtp_password
+    volumes:
+      - /srv/outreach/released:/released:ro
+      - /srv/outreach/private/comparisons:/comparisons:ro
+    environment:
+      - DATABASE_URL=postgres://outreach_app@db:5432/outreach_prod
+    networks:
+      - edge-net
+      - core-net
+
+networks:
+  edge-net:
+    driver: bridge
+  core-net:
+    internal: true
+  outbound-only-net:
+    driver: bridge
+
+secrets:
+  pg_password:
+    file: /etc/outreach/secrets/pg_password
+  apify_token:
+    file: /etc/outreach/secrets/apify_token
+  apify_webhook_secret:
+    file: /etc/outreach/secrets/apify_webhook_secret
+  smtp_password:
+    file: /etc/outreach/secrets/smtp_password

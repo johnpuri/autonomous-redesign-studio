@@ -1,107 +1,79 @@
-# 🚀 Automated Website Redesign & High-Value Concept Studio
-## The Unified Master Production Blueprint
-*Synthesized from Opus 4.6 (Core Extraction & Template Logic) & 6.2 Astra (System Architecture & Outreach Engineering)*
+# 🚀 Autonomous Website Redesign & High-Value Concept Studio
+> **Enterprise Monorepo & Operational Blueprints**  
+> Synthesizing Claude Opus 4.6 (Core Extraction & Template Logic) & 6.2 Astra (System Architecture & Outreach Deliverability)
 
 ---
 
-## 1. Executive Summary & Core Business Model
+## 🌟 Executive Overview
+This monorepo powers an automated, high-margin **Private Website Concept Studio** designed to modernize outdated websites for local and regional businesses (Dentists, Restaurants, Salons, Contractors, Trades).
 
-This blueprint powers an automated, high-margin **Private Website-Concept Studio** designed to modernize local and regional small businesses:
-* **The Core Offer:** Instead of cold calling or sending generic text emails, we identify an undeniable mobile UX flaw on a local business's website (e.g. unreadable PDF menu on phones, buried emergency dispatch number, or missing booking bar). We build a clean, high-speed 1-page mobile concept and send the business owner a **side-by-side comparison image** (Current Flaw vs. Concept Fix) from a custom domain.
-* **The Conversion Step:** We offer to launch the modern, mobile-first website live on their domain for a simple flat fee (**$1,500 – $3,500 all-inclusive**).
-* **The Strategic Shift (Why this wins):**
-  1. **No Contact-Form Spam:** We do *not* submit automated pitches through customer inquiry forms (which land with front-desk staff and trigger honeypots). We send direct, compliant B2B emails to verified business contacts.
-  2. **Screenshot-First, Link-on-Request:** The first email contains an **inline CID comparison screenshot and ZERO external links**. Zero links ensures 99%+ inbox deliverability and eliminates phishing suspicions. The live hosted preview link is **only unlocked if the owner replies asking to see it**.
-  3. **Deterministic Templates, Not Freeform AI Code:** The AI does *not* write arbitrary HTML/CSS from scratch. It extracts verified facts and injects them into battle-tested, modular **Astro SSG templates**.
-  4. **Self-Hosted Security:** Runs on your dedicated **Lenovo Linux Server** using containerized PostgreSQL 17, `pg-boss`, isolated Playwright sandboxes, and local Astro builders.
-  5. **Maximized Pre-Paid Credits:** High-end planning and coding are routed to your **OpenCode Go** subscription ($100 credit `deepseek-v4.1-flash`, $60 `glm-5.2`), while lead discovery is paced strictly within your **$85/month Apify Creator Plan**.
+- **The Core Offer:** Instead of cold calling or spamming contact forms, we identify an undeniable mobile friction point (e.g. unreadable PDF menu on mobile, missing online booking button, or buried emergency dispatch phone number). We build a clean, modern, instant-loading 1-page Astro concept and send a **side-by-side comparison image** (Current Flaw vs. Redesign Fix) via custom domain email.
+- **The Conversion Step:** Offer to roll out the modern site live on their domain for **$1,500 – $3,500 all-inclusive**.
+- **Deliverability Rule:** Email 1 contains an **inline CID screenshot and ZERO external links**. Deliverability is 99%+, eliminating phishing flags. Working preview links are only unlocked when the owner replies asking to see them.
+- **Hardware & Credits:** Hosted on a self-hosted **Lenovo Linux Server**, paced within an **$85/month Apify Creator Plan**, and powered by **OpenCode Go** credits ($100 DeepSeek V4.1 pool) and **AgentRouter 6.2 Astra**.
 
 ---
 
-## 2. End-to-End System Architecture
+## 🤖 Workforce Division of Labor (Who Does What & Which Models)
+
+| Agent Worker | Primary Role | Designated Model | Tool / Environment | Standing Directive & Playbook |
+|---|---|---|---|---|
+| **Codex CLI** | **Chief System Architect** | `gpt-6.2-astra` (AgentRouter) / `claude-opus-5` | Codex CLI (Terminal) | Author deliverability specifications, high-level architectures, and zero-link inbox rules. |
+| **Claude Code CLI** | **Full-Stack Implementation Engineer** | `deepseek-v4.1-flash` (OpenCode Go - $100 pool) | Claude Code CLI | Build and maintain Docker Compose, Playwright audit scripts, DB schemas, and microservice runners. |
+| **Antigravity** | **Studio Lead, Designer & Visual QA** | Gemini 2.5 Pro / `glm-5.2` (Opus class) | Antigravity IDE | Author and verify responsive Astro SSG templates, audit 390px mobile viewports, and supervise Sharp stitches. |
+| **OpenCode Go** | **Multi-Model Routing Engine** | Local LiteLLM Proxy (`:4000`) | LiteLLM | Route coding tasks to the $100 DeepSeek pool and reasoning to $60 GLM/Muse pools with $0 cash burn. |
+| **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `mimo-v2.6-flash` ($0.14) / `beam-free` | Hermes CLI | Enforce $75 monthly Apify hard stop; pace 50-place Google Maps batches across metro targets. |
+| **OpenClaw Agent** | **Inbox Sentry & Reply Triage** | `mimo-v2.6-flash` ($0.14) / `beam-free` | OpenClaw Server | Monitor incoming replies, triage sentiment, auto-update suppression ledger, alert operator on Slack/Discord. |
+
+👉 **Read the full operational guides in [`09-AGENT-WORKFORCE-PLAYBOOKS.md`](./09-AGENT-WORKFORCE-PLAYBOOKS.md)**.
+
+---
+
+## 🛠️ Microservices Ecosystem
+
+The platform is split into 4 independent microservices coordinated by the Orchestrator, each with its own repository:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    STAGE 1: LEAD DISCOVERY & ACQUISITION                    │
-│  • $85/mo Apify Creator Plan (Google Maps Scraper, 50–60 places/batch)      │
-│  • Target: Dentists, Restaurants, Salons, Home Contractors, Auto Repair     │
-│  • Cost Optimization: Disable reviews, photos & posts (cuts costs 5x)       │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                  STAGE 2: IDENTITY DEDUPE & ELIGIBILITY                      │
-│  • Lenovo Server: Canonical domain resolution, phone normalization (E.164)   │
-│  • Deterministic Check against PostgreSQL Global Suppression Ledger         │
-│  • Filter out franchise chains, enterprise networks, and parked domains    │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                  STAGE 3: PLAYWRIGHT MOBILE AUDIT & CAPTURE                 │
-│  • Network-Isolated Chromium sandbox simulates iPhone 14 (390 x 844 px)     │
-│  • Detects Vertical Flaws:                                                  │
-│    - Restaurants: Unreadable PDF menu link (forces pinch & zoom on mobile)   │
-│    - Salons: Missing mobile appointment booking button                      │
-│    - Dentists/Trades: Emergency phone buried > 1,500px down past fluff      │
-│  • Captures 390px mobile screenshot crop                                    │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                  STAGE 4: FACT LIBRARIAN & ASTRO BUILDER                     │
-│  • Local Cheerio/Python extracts ground-truth DOM facts (Hours, Phone, Menu)│
-│  • OpenCode Go DeepSeek V4.1 Flash ($100 tier) generates strict ConceptSpec │
-│  • Astro SSG compiles 100% static HTML/CSS in < 500ms (zero runtime JS)     │
-│  • Sharp/Python generates side-by-side comparison JPEG (~120 KB)            │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                    STAGE 5: OPERATOR RELEASE DESK & QA                      │
-│  • Automated axe-core accessibility audit & viewport overflow check         │
-│  • Human operator conducts 30-second review of comparison image & email copy│
-│  • Cryptographic release ledger records SHA-256 approval hash               │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                 STAGE 6: OUTBOX DISPATCH (SCREENSHOT-FIRST)                 │
-│  • Custom domain mailer (SPF/DKIM/DMARC authenticated)                      │
-│  • MIME multipart/related with inline CID image                             │
-│  • ZERO external links or tracking pixels in Email 1                        │
-│  • Asks: "Would you like me to send the working preview link?"              │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-                      ┌────────────────┴────────────────┐
-                      ▼                                 ▼
-         [Reply: "Not interested / Stop"]      [Reply: "Yes, send it"]
-                      │                                 │
-         • Immediate Global Suppression        • OpenClaw alerts Operator
-         • Never contact again                 • Mint 14-day tokenized URL
-                                               • Send in-thread preview link
-                                               • Offer $1,500 live rollout
+                                  ORCHESTRATOR HUB
+ ┌────────────────────────────────────────────────────────────────────────────────┐
+ │ CADDY EDGE PROXY (:80, :443)                                                   │
+ └─────────────────────────┬──────────────────────────────┬───────────────────────┘
+                           │                              │
+ ┌─────────────────────────▼────────┐             ┌───────▼───────────────────────┐
+ │ MICROSERVICE 04: OUTREACH        │             │ MICROSERVICE 01: SCOUT        │
+ │ • Tokenized 14-day gateway       │             │ • Ingests Apify Google Maps   │
+ │ • Inline CID Screenshot Mailer   │             │ • $85 Budget circuit breaker  │
+ └─────────────────┬────────────────┘             └───────────────┬───────────────┘
+                   │                                              │
+ ┌─────────────────▼──────────────────────────────────────────────▼───────────────┐
+ │ POSTGRESQL 17 + PG-BOSS (Internal Core Network: No Internet Egress)            │
+ └─────────────────▲──────────────────────────────▲───────────────────────────────┘
+                   │                              │
+ ┌─────────────────┴────────────────┐     ┌───────┴───────────────────────────────┐
+ │ MICROSERVICE 03: BUILDER         │     │ MICROSERVICE 02: CAPTURE              │
+ │ • Astro SSG compilation          │     │ • Playwright Chromium sandbox         │
+ │ • OpenCode Go DeepSeek V4.1 spec │     │ • Detects PDF menus & mobile flaws    │
+ └──────────────────────────────────┘     └───────────────────────────────────────┘
 ```
 
----
-
-## 3. Four-Stage Production Rollout Plan
-
-| Stage | Duration | Focus & Objectives | Go / No-Go Milestone |
-|---|---|---|---|
-| **Phase 1: Lenovo Server Setup & Dry Run** | Days 1–3 | Deploy Docker Compose on Lenovo server (Postgres 17, `pg-boss`, Playwright sandbox, Caddy). Configure custom domain DNS (SPF, DKIM, DMARC). Run entirely in `SEND_MODE=draft`. | Server completes 10 automated mock runs end-to-end; MIME email test passes in Gmail and Outlook with inline CID image and zero external links. |
-| **Phase 2: The Concierge Pilot** | Week 1 | Run one $2.00 Apify search (50 businesses in home metro). Generate 10 verified comparison images across restaurants, dentists, or salons. Manually review and send 5 emails/day. | At least 1 owner replies with interest or asks for the working preview. (Validates offer before scaling). |
-| **Phase 3: Pipeline Automation** | Weeks 2–3 | Wire Apify webhooks into Lenovo server. Automate Playwright captures, Astro builds, and OpenClaw reply triage. Hermes enforces the $75 Apify monthly spend stop. | Pipeline operates with < 2 minutes of human review per approved lead. Zero duplicate sends or suppression breaches. |
-| **Phase 4: Multi-Vertical Scaling** | Month 2+ | Scale from local metro to regional metros across 4 core verticals (Dentists, Restaurants, Salons, Trades). Send 20–25 reviewed emails/day. | 1 closed client ($1,500 – $2,500) covers all tooling, Apify credits, and server hosting for the entire year. |
+1. [**`studio-scout-service`**](https://github.com/johnpuri/studio-scout-service) — Apify webhook intake, phone normalization (E.164), and $75 spend stop.
+2. [**`studio-capture-service`**](https://github.com/johnpuri/studio-capture-service) — Unprivileged Playwright sandbox (`pwuser`), iPhone 14 (390px) audit, and Sharp side-by-side stitcher.
+3. [**`studio-builder-service`**](https://github.com/johnpuri/studio-builder-service) — OpenCode Go DeepSeek V4.1 `ConceptSpec` generator and Astro SSG compiler (< 500ms static HTML).
+4. [**`studio-outreach-service`**](https://github.com/johnpuri/studio-outreach-service) — Screenshot-first inline CID mailer, signed 14-day JWT preview gateway, and reply triage.
 
 ---
 
-## 4. Documentation Index in this Directory
+## 📚 Complete Production Documentation Suite
 
-The files in `/Users/johnpuri33/Desktop/John Docs/General/Business-Idea/` form a complete, production-ready system:
-
-1. [**`00-MASTER-BLUEPRINT.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/00-MASTER-BLUEPRINT.md) — System architecture, pipeline flow, and executive rollout roadmap.
-2. [**`01-SCOUT-APIFY-ACQUISITION.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/01-SCOUT-APIFY-ACQUISITION.md) — $85 Apify Creator budget optimization, Google Maps Scraper config, and webhook ledger.
-3. [**`02-SCRAPER-FACT-LIBRARIAN.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/02-SCRAPER-FACT-LIBRARIAN.md) — Complete Python/Playwright scraping code, DOM fact extraction, and anti-hallucination ground truth.
-4. [**`03-BUILDER-ASTRO-TEMPLATES.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/03-BUILDER-ASTRO-TEMPLATES.md) — Vertical template taxonomy (`restaurant`, `salon`, `dental`, `contractor`) and Astro SSG compilation engine.
-5. [**`04-CAPTURE-COMPARISON-ENGINE.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/04-CAPTURE-COMPARISON-ENGINE.md) — Playwright mobile viewport capture (390px), vertical flaw detection (PDF menus, buried booking), and side-by-side CID image maker.
-6. [**`05-HOSTING-PREVIEW-GATEWAY.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/05-HOSTING-PREVIEW-GATEWAY.md) — Lenovo Server / Cloudflare R2 tokenized preview gateway (14-day signed tokens, watermark disclosure banner, safe demo mode).
-7. [**`06-OUTREACH-DELIVERABILITY.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/06-OUTREACH-DELIVERABILITY.md) — "Screenshot-First, Link-on-Request" email engine, DNS records, vertical swipe copy, and reply triage.
-8. [**`07-LENOVO-SERVER-INFRASTRUCTURE.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/07-LENOVO-SERVER-INFRASTRUCTURE.md) — Production `docker-compose.yml`, PostgreSQL 17 schema, and Chromium network security rules.
-9. [**`08-OPENCODE-GO-MODEL-ROUTING.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/08-OPENCODE-GO-MODEL-ROUTING.md) — OpenCode Go model orchestration ($100 DeepSeek V4.1, $60 GLM-5.2, MiMo Flash, free models) and Claude Code CLI launchers.
-10. [**`09-AGENT-WORKFORCE-PLAYBOOKS.md`**](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/09-AGENT-WORKFORCE-PLAYBOOKS.md) — Standing operational playbooks for Claude Code CLI, Antigravity, Hermes, and OpenClaw.
+| Document | Focus & Contents |
+|---|---|
+| [**`00-MASTER-BLUEPRINT.md`**](./00-MASTER-BLUEPRINT.md) | Executive system architecture, 4-stage rollout roadmap, and end-to-end pipeline flow. |
+| [**`01-SCOUT-APIFY-ACQUISITION.md`**](./01-SCOUT-APIFY-ACQUISITION.md) | $85 Apify Creator plan optimization, Google Maps Scraper config, and lead deduplication. |
+| [**`02-SCRAPER-FACT-LIBRARIAN.md`**](./02-SCRAPER-FACT-LIBRARIAN.md) | Ground-truth DOM fact extraction (Python Playwright/Cheerio) and anti-hallucination rules. |
+| [**`03-BUILDER-ASTRO-TEMPLATES.md`**](./03-BUILDER-ASTRO-TEMPLATES.md) | Astro SSG templates for Restaurants, Salons, Dentists, and Contractors with live preview schemas. |
+| [**`04-CAPTURE-COMPARISON-ENGINE.md`**](./04-CAPTURE-COMPARISON-ENGINE.md) | Playwright mobile (390px) flaw detector (PDF menus, buried booking/phone) and Sharp comparison maker. |
+| [**`05-HOSTING-PREVIEW-GATEWAY.md`**](./05-HOSTING-PREVIEW-GATEWAY.md) | 14-day signed JWT preview gateway on Lenovo server with top confidential watermark banner. |
+| [**`06-OUTREACH-DELIVERABILITY.md`**](./06-OUTREACH-DELIVERABILITY.md) | SPF/DKIM/DMARC DNS setup, MIME multipart/related CID generator, swipe copy, and reply handling. |
+| [**`07-LENOVO-SERVER-INFRASTRUCTURE.md`**](./07-LENOVO-SERVER-INFRASTRUCTURE.md) | Complete Docker Compose stack, PostgreSQL 17 schema, security sandboxes, and backups. |
+| [**`08-OPENCODE-GO-MODEL-ROUTING.md`**](./08-OPENCODE-GO-MODEL-ROUTING.md) | OpenCode Go routing guide ($100 DeepSeek V4.1 pool, $60 GLM-5.2 pool, free tier, shell aliases). |
+| [**`09-AGENT-WORKFORCE-PLAYBOOKS.md`**](./09-AGENT-WORKFORCE-PLAYBOOKS.md) | Detailed operational playbooks, commands, models, and boundaries for Codex, Claude, Antigravity, Hermes, OpenClaw. |

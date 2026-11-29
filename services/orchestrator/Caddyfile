@@ -1,0 +1,20 @@
+# Caddy Reverse Proxy & TLS Ingress
+{
+    email hostmaster@customdomain.com
+}
+
+# Production Preview Domain
+preview.customdomain.com {
+    reverse_proxy outreach-service:3000
+}
+
+# Secure Inbound Webhook Ingress (IP restricted or HMAC protected)
+api.customdomain.com {
+    handle /webhooks/apify {
+        reverse_proxy scout-service:8000
+    }
+
+    handle {
+        respond "Access Denied" 403
+    }
+}
