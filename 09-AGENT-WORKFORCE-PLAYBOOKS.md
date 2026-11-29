@@ -1,180 +1,177 @@
-# 🤖 Agent Workforce Playbooks & Multi-Model Division of Labor
+# 🤖 Agent Workforce Playbooks: High-Credit OpenCode Go Fleet
 > **Autonomous Website Redesign & High-Value Concept Studio**  
-> **Workforce Roster:** Codex CLI, Claude Code CLI, Antigravity, OpenCode Go, Hermes Agent, OpenClaw Agent  
-> **Infrastructure:** Lenovo Linux Server + Operator Workstation
+> **All Agents Powered by High-Credit Models from OpenCode Go (`http://127.0.0.1:4000`)**  
+> **Credit Pools Utilized:** **$100 Credit Pool** (`deepseek-v4.1-flash`) + **$60 Credit Pool** (`glm-5.2`, `muse-spark-1.3-contributor`, `kimi-k2.7-code`, `minimax-m3`)
 
 ---
 
-## 1. Master Division of Labor Matrix
+## 1. Master High-Credit Division of Labor Matrix
 
-| Agent | Core Specialty & Domain | Designated Primary Model | Secondary / Fallback Model | Exact Launch / Config Command |
+Every agent in the workforce is assigned a high-credit model from OpenCode Go to ensure maximum reasoning, deep context comprehension, zero hallucination, and flawless code generation:
+
+| Agent Worker | Role & Specialty | Primary High-Credit Model | Secondary / Specialist Model | Exact Command / OpenCode Config |
 |---|---|---|---|---|
-| **Codex CLI** | **Chief System Architect & Edge-Case Verifier** | `gpt-6.2-astra` (AgentRouter) | `claude-opus-5` (AgentRouter) | `codex --model gpt-6.2-astra` |
-| **Claude Code CLI** | **Implementation & Container Engineer** | `deepseek-v4.1-flash` (OpenCode Go - $100 pool) | `kimi-k2.7-code` ($60 pool) | `claude --model deepseek-v4.1-flash` |
-| **Antigravity** | **Studio Lead, Astro Designer & Visual QA** | Gemini 2.5 Pro / `glm-5.2` (Opus class) | `muse-spark-1.3-contributor` | Native Antigravity IDE / Subagents |
-| **OpenCode Go** | **Multi-Model Routing Engine** | Local LiteLLM Proxy (`:4000`) | Multi-tier model router | `litellm --port 4000 --config opencode.yaml` |
-| **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `mimo-v2.6-flash` ($0.14 / 1M) | `beam-free` (100% Free) | `hermes run --model mimo-v2.6-flash` |
-| **OpenClaw Agent** | **Inbox Sentry & Inbound Reply Triage** | `mimo-v2.6-flash` ($0.14 / 1M) | `beam-free` (100% Free) | `openclaw listen --port 3000` |
+| **Codex CLI** | **Chief System Architect & Security Auditor** | `glm-5.2` (Opus 4.8 class — $60 pool) | `deepseek-v4.1-flash` ($100 pool) | `codex --model glm-5.2` (via `:4000`) |
+| **Claude Code CLI** | **Full-Stack Implementation & Container Engineer** | `deepseek-v4.1-flash` (Sonnet 4.6 class — **$100 pool**) | `kimi-k2.7-code` ($60 pool) | `claude --model deepseek-v4.1-flash` |
+| **Antigravity** | **Studio Lead, Astro Designer & Visual QA** | `glm-5.2` (Opus 4.8 class — $60 pool) | `muse-spark-1.3-contributor` (Opus 4.8 — $60 pool) | Antigravity IDE hooked to `:4000` |
+| **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `deepseek-v4.1-flash` (Sonnet 4.6 — **$100 pool**) | `glm-5.2` (Opus 4.8 class — $60 pool) | `hermes run --model deepseek-v4.1-flash` |
+| **OpenClaw Agent** | **Inbox Sentry, Intent Classifier & Objection Handler** | `deepseek-v4.1-flash` (Sonnet 4.6 — **$100 pool**) | `glm-5.2` (Opus 4.8 class — $60 pool) | `openclaw listen --model deepseek-v4.1-flash` |
+| **OpenCode Go** | **Central High-Credit Routing Gateway** | Local LiteLLM Proxy on `127.0.0.1:4000` | Auto-routes across $100 & $60 pools | `litellm --port 4000 --config config.yaml` |
 
 ---
 
-## 2. Agent Operational Boundaries Diagram
+## 2. Agent Workforce Architecture Diagram
 
 ```
-                               OPERATOR CONSOLE
-                                      │
-          ┌───────────────────────────┴───────────────────────────┐
-          ▼                                                       ▼
-   [HIGH-LEVEL STRATEGY]                                   [EXECUTION & CODE]
-   ┌───────────────────────┐                               ┌───────────────────────┐
-   │ Codex CLI             │                               │ Claude Code CLI       │
-   │ (gpt-6.2-astra / Opus)│                               │ (DeepSeek V4.1 Flash) │
-   │ • System Architecture │                               │ • Docker Compose      │
-   │ • Deliverability Specs│                               │ • Microservice Code   │
-   │ • Edge-Case Audits    │                               │ • DB Migrations       │
-   └──────────┬────────────┘                               └──────────┬────────────┘
-              │                                                       │
-              ▼                                                       ▼
-   ┌───────────────────────┐                               ┌───────────────────────┐
-   │ Antigravity           │ ◄───────────────────────────► │ OpenCode Go Gateway   │
-   │ (Studio Lead & QA)    │                               │ (Local Proxy :4000)   │
-   │ • Astro SSG Templates │                               │ • $100 DeepSeek Pool  │
-   │ • Viewport 390px QA   │                               │ • $60 GLM/Muse Pool   │
-   │ • Comparison Stitches │                               │ • Free Beam Fallbacks │
-   └──────────┬────────────┘                               └──────────┬────────────┘
-              │                                                       │
-              ▼                                                       ▼
-   ┌───────────────────────┐                               ┌───────────────────────┐
-   │ Hermes Agent          │                               │ OpenClaw Agent        │
-   │ (Apify Budget Guard)  │                               │ (Inbox Reply Sentry)  │
-   │ • $85 Creator Plan    │                               │ • Zero-Link Outbox    │
-   │ • $75 Hard Stop       │                               │ • Inbound Sentiment   │
-   │ • Metro Pacing        │                               │ • 14-Day Token Alerts │
-   └───────────────────────┘                               └───────────────────────┘
+                             OPERATOR CONSOLE
+                                    │
+    ┌───────────────────────────────┴───────────────────────────────┐
+    ▼                                                               ▼
+ [HIGH REASONING & ARCHITECTURE]                        [DEEP EXECUTION & CODE]
+ ┌─────────────────────────────────┐                    ┌─────────────────────────────────┐
+ │ Codex CLI                       │                    │ Claude Code CLI                 │
+ │ Model: glm-5.2 ($60 Pool)       │                    │ Model: deepseek-v4.1 ($100 Pool)│
+ │ • System Topology & Ingress     │                    │ • Docker Compose Services       │
+ │ • Zero-Link Deliverability      │                    │ • Playwright Audit Scripts      │
+ │ • Security & Token Expiry       │                    │ • Database Migrations           │
+ └────────────────┬────────────────┘                    └────────────────┬────────────────┘
+                  │                                                      │
+                  ▼                                                      ▼
+ ┌─────────────────────────────────┐                    ┌─────────────────────────────────┐
+ │ Antigravity                     │ ◄────────────────► │ OpenCode Go Gateway             │
+ │ Model: glm-5.2 / muse-spark-1.3 │                    │ (Local Endpoint 127.0.0.1:4000) │
+ │ • Astro SSG Vertical Templates  │                    │ • $100 Pool: DeepSeek V4.1      │
+ │ • 390px Mobile Viewport Audits  │                    │ • $60 Pool: GLM-5.2, Muse, Kimi │
+ │ • Sharp Comparison Stitcher QA  │                    │ • 0% Downgrade / 100% High-Tier │
+ └────────────────┬────────────────┘                    └────────────────┬────────────────┘
+                  │                                                      │
+                  ▼                                                      ▼
+ ┌─────────────────────────────────┐                    ┌─────────────────────────────────┐
+ │ Hermes Agent                    │                    │ OpenClaw Agent                  │
+ │ Model: deepseek-v4.1 ($100 Pool)│                    │ Model: deepseek-v4.1 ($100 Pool)│
+ │ • Apify Google Maps Controller  │                    │ • Inbound Sentiment & Intent    │
+ │ • Strict $75 Hard Stop Enforcer │                    │ • Objection Handling Copy       │
+ │ • Yield & Conversion Analytics  │                    │ • 14-Day Preview Link Alerts    │
+ └─────────────────────────────────┘                    └─────────────────────────────────┘
 ```
 
 ---
 
 ## 3. Playbook 1: Codex CLI (Chief System Architect)
 
-* **Designated Models:**
-  - **Primary:** `gpt-6.2-astra` (AgentRouter API via `https://agentrouter.org/v1/responses`)
-  - **Secondary:** `claude-opus-5` / `claude-opus-4-8`
-* **AgentRouter Wire Auth Headers:**
-  - `Authorization: Bearer <AGENTROUTER_API_KEY>`
-  - `User-Agent: codex_cli_rs/0.1.0`
-  - `Originator: codex_cli_rs`
+* **Designated OpenCode Go Model:**
+  - **Primary:** `glm-5.2` (Opus 4.8 class reasoning from your **$60 Credit Pool**).
+  - **Secondary:** `deepseek-v4.1-flash` (Sonnet 4.6 class from your **$100 Credit Pool**).
+* **Connection Endpoint:** `http://127.0.0.1:4000/v1`
 * **Standing Mission:**
-  1. Author and maintain high-level architecture, threat models, and deliverability policies.
-  2. Verify zero-link email deliverability patterns and MIME multipart/related structures.
-  3. Formulate fail-safe rollback plans and migration verification scripts.
+  1. Author and verify system architecture, threat models, and microservice contracts.
+  2. Audit zero-link email deliverability patterns, MIME `multipart/related` headers, and DNS records (SPF, DKIM, DMARC).
+  3. Validate database migration rollbacks and verify PostgreSQL 17 transaction isolation levels.
 * **Strict Operational Boundaries:**
-  - **No raw mass scraping:** Does not interact directly with Apify runs.
-  - **No outbound customer communication:** Never dispatches live emails.
+  - **No raw mass scraping:** Does not connect directly to Apify webhooks.
+  - **No live customer outreach:** Never possesses production SMTP credentials.
 * **Launch & Example Directives:**
   ```bash
-  # Launch Codex with Astra
-  codex --model gpt-6.2-astra
+  # Launch Codex via OpenCode Go proxy
+  OPENAI_BASE_URL="http://127.0.0.1:4000/v1" codex --model glm-5.2
   ```
-  > *"Codex, review the 14-day tokenized preview gateway logic in `studio-outreach-service`. Verify that JWT signatures cannot be forged or replayed, and confirm that rate-limiting prevents scraping of unpublished client previews."*
+  > *"Codex, review `services/orchestrator/docker-compose.yml`. Verify that the Playwright container in `capture-service` is completely isolated from `core-net` to eliminate SSRF attack vectors against the PostgreSQL ledger."*
 
 ---
 
-## 4. Playbook 2: Claude Code CLI (Implementation Engineer)
+## 4. Playbook 2: Claude Code CLI (Full-Stack Implementation Engineer)
 
 * **Designated OpenCode Go Models:**
-  - **Everyday Implementation:** `deepseek-v4.1-flash` (Utilizes your largest **$100 pre-paid credit pool**; Sonnet 4.6 class speed and coding prowess).
-  - **Difficult Patches & Flaky Code:** `kimi-k2.7-code` ($60 pool; specialized coding logic).
-  - **Fast Subagent File Exploration:** `mimo-v2.6-flash` ($0.14 / 1M tokens; high-speed background tasks).
-* **Launch & Configuration:**
+  - **Everyday Implementation:** `deepseek-v4.1-flash` (Directly utilizes your largest **$100 Credit Pool**; Sonnet 4.6 parity with lightning execution speed).
+  - **Tough Bugs & Contention:** `kimi-k2.7-code` ($60 pool; specialist coding model for transaction locks and async race conditions).
+* **Launch Configuration:**
   ```bash
-  # Configure OpenCode Go endpoint
+  # Set environment in ~/.zshrc or terminal session
   export ANTHROPIC_BASE_URL="http://127.0.0.1:4000"
   export ANTHROPIC_AUTH_TOKEN="oc_sk_2e1410276421_u0otNUj-OFBRFSvWidQow5FMa259EnzI"
   export ANTHROPIC_MODEL="deepseek-v4.1-flash"
-  export CLAUDE_CODE_SUBAGENT_MODEL="mimo-v2.6-flash"
+  export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4.1-flash"
 
   # Launch
   claude --model deepseek-v4.1-flash
   ```
 * **Standing Mission:**
-  1. Write and maintain the microservices code: `scout-service/main.py`, `capture-service/index.js`, `builder-service/builder-runner.js`, and `outreach-service/server.js`.
-  2. Maintain `docker-compose.yml`, Dockerfiles, PostgreSQL 17 schema migrations, and `pg-boss` job consumers.
-  3. Ensure all tests run with `SEND_MODE=draft` before production signoff.
+  1. Develop and maintain microservices: `scout-service`, `capture-service`, `builder-service`, and `outreach-service`.
+  2. Implement Playwright mobile capture logic and Sharp comparison image stitching.
+  3. Run all tests in `SEND_MODE=draft` before operator release.
 * **Strict Operational Boundaries:**
-  - **No production email credentials:** Never has access to live SMTP passwords.
-  - **No unconstrained scrapers:** Must obey Apify rate limits and mock test fixtures.
+  - Never sends live emails without manual operator override.
+  - Works against mocked test leads until pipeline signoff.
 * **Example Directive:**
-  > *"Claude, refactor `capture-service/index.js` so that if Playwright encounters a Cloudflare turnstile or bot gate on a target restaurant site, it immediately logs `STATUS=BLOCKED_BOT_GATE`, skips the screenshot, and marks the lead as unqualified without crashing."*
+  > *"Claude, implement the Sharp image stitcher in `capture-service/index.js` to combine the mobile before-and-after screenshots into an 840x900 JPEG with a high-contrast dark banner."*
 
 ---
 
 ## 5. Playbook 3: Antigravity (Studio Lead, Designer & Visual QA)
 
-* **Designated Models:**
-  - **Orchestration & Tooling:** Native Antigravity IDE / DeepMind Agent Engine
-  - **Design Schemas:** `glm-5.2` ($60 pool; Opus 4.8 class reasoning)
-  - **Safety & Independent Review:** `muse-spark-1.3-contributor` ($60 pool)
+* **Designated OpenCode Go Models:**
+  - **Design Schemas & Templates:** `glm-5.2` (Opus 4.8 class reasoning from your **$60 Credit Pool**).
+  - **Visual Review & Rollback Safety:** `muse-spark-1.3-contributor` ($60 pool).
 * **Standing Mission:**
-  1. Design and maintain the responsive Astro SSG vertical templates (`restaurant`, `salon`, `dental`, `contractor`).
-  2. Enforce strict `ConceptSpec` schema compliance (zero hallucinated phone numbers, hours, or addresses).
-  3. Audit 390px mobile viewport renders using deterministic Playwright checks and `axe-core` accessibility linters.
-  4. Supervise side-by-side Sharp comparison generation (Current Broken Flaw vs. Redesign Fix).
+  1. Author and refine responsive Astro SSG templates for target verticals:
+     - `template-restaurant` (Instant mobile menu, zero pinch-and-zoom).
+     - `template-salon` (Sticky booking button, service pricing grid).
+     - `template-dental` (Emergency tap-to-call bar, insurance badges).
+     - `template-contractor` (24/7 dispatch bar, instant estimate form).
+  2. Enforce strict `ConceptSpec` schema validation (zero hallucinated addresses, phones, or hours).
+  3. Perform visual regression audits on 390px iPhone viewports and enforce `axe-core` accessibility standards.
 * **Strict Operational Boundaries:**
-  - Cannot output unstructured, unvalidated HTML/CSS. All output must compile through the Astro SSG engine.
+  - All web code must compile via Astro SSG (100% static HTML/CSS, zero runtime JS).
 * **Example Directive:**
-  > *"Antigravity, review the mobile viewport screenshot for 'Lone Star Dental'. Ensure the emergency call bar is fixed to the bottom on iOS viewports and has contrast ratio > 4.5:1."*
+  > *"Antigravity, inspect the generated mobile preview for 'Austin Dental Arts'. Verify that the emergency phone button stays pinned above the mobile home indicator and has contrast ratio > 4.5:1."*
 
 ---
 
-## 6. Playbook 4: Hermes Agent (Acquisition & Budget Controller)
+## 6. Playbook 4: Hermes Agent (Acquisition Controller & Apify Budget Guard)
 
-* **Designated Models:**
-  - **Pacing & Analytics:** `mimo-v2.6-flash` ($0.14 / 1M) or `beam-free` (100% Free Unlimited)
+* **Designated OpenCode Go Model:**
+  - **Primary:** `deepseek-v4.1-flash` (Sonnet 4.6 class from your **$100 Credit Pool**).
+  - **Strategic Planning:** `glm-5.2` (Opus 4.8 class from your **$60 Credit Pool**).
 * **Standing Mission:**
-  1. Act as the strategic gatekeeper for the **$85/month Apify Creator Plan**.
-  2. Validate bounding parameters on every Google Maps scrape batch (`maxPlaces: 50-60`, `scrapeReviews: false`, `scrapePhotos: false`).
-  3. Monitor daily Apify compute unit consumption; trigger an automatic circuit breaker if monthly spend hits **$75.00**.
-  4. Track funnel yield: Raw Leads -> Scouted -> Captured -> Built -> Sent -> Replied.
+  1. Act as the strategic data controller for the **$85/month Apify Creator Plan**.
+  2. Pre-qualify search parameters before launching Apify runs (`maxPlaces: 50-60`, `scrapeReviews: false`).
+  3. Enforce the hard circuit breaker: **Halt all scraping immediately if monthly spend hits $75.00**.
+  4. Perform high-intelligence lead scoring: filter out national chains, multi-location franchises, and parked domains.
 * **Strict Operational Boundaries:**
-  - Cannot launch any Apify actor without confirming remaining monthly budget.
-  - Cannot scrape outside verified commercial metro bounding boxes.
+  - Cannot launch any Apify run without verifying remaining monthly compute budget.
 * **Example Directive:**
-  > *"Hermes, inspect current Apify spend for November. If we have remaining budget under $75, queue a 50-place scrape for licensed dental practices in North Austin."*
+  > *"Hermes, calculate the cost-per-qualified-lead for our North Austin dental batch. If remaining Apify budget is above $20, prepare the bounding box parameters for Round Rock."*
 
 ---
 
-## 7. Playbook 5: OpenClaw Agent (Inbox Sentry & Reply Assistant)
+## 7. Playbook 5: OpenClaw Agent (Inbox Sentry & High-IQ Reply Assistant)
 
-* **Designated Models:**
-  - **Reply Classification:** `mimo-v2.6-flash` (Fast, low-cost sentiment classification in < 300ms)
-  - **Batch Audit:** `beam-free` (Free unlimited)
+* **Designated OpenCode Go Models:**
+  - **Primary:** `deepseek-v4.1-flash` (Sonnet 4.6 class from your **$100 Credit Pool**).
+  - **Complex Objection Handling:** `glm-5.2` (Opus 4.8 class from your **$60 Credit Pool**).
 * **Standing Mission:**
-  1. Monitor incoming emails from business owners on the custom domain.
-  2. Classify replies into strict action categories:
-     - `POSITIVE_REQUEST_LINK` -> Owner said "Yes, send the preview" or "What does it look like?"
-     - `NEGATIVE_OPT_OUT` -> Owner said "Unsubscribe", "Not interested", or "Remove me".
-     - `QUESTION_PRICING` -> Owner asked "How much does this cost?"
-     - `OUT_OF_OFFICE` -> Automatic autoresponder.
-  3. Instantly write any negative reply to the PostgreSQL `suppression_ledger` (global permanent opt-out).
-  4. Alert the operator immediately via Slack/Discord when an owner requests the preview link.
+  1. Monitor custom domain inbound email webhooks 24/7.
+  2. Perform high-IQ sentiment and intent classification on owner replies:
+     - Detect genuine interest ("What does it look like?", "Can I see it?").
+     - Identify pricing objections and draft tailored responses quoting the $1,500 – $3,500 fixed rollout scope.
+     - Detect opt-out signals ("Stop", "Remove") and immediately trigger permanent suppression.
+  3. Alert the operator on Slack/Discord with drafted responses and one-click token release buttons.
 * **Strict Operational Boundaries:**
-  - **Never sends links autonomously:** The operator must approve the dispatch of the 14-day tokenized preview link.
-  - Suppression ledger writes are permanent and irrevocable.
+  - **Never sends links autonomously:** The operator must click `[APPROVE]` before the tokenized preview link is sent.
+  - Opt-outs are written directly to the database suppression ledger and are irrevocable.
 * **Example Directive:**
-  > *"OpenClaw, process the latest inbound email from 'info@oakridgedental.com'. If positive, generate a 14-day signed preview URL and ping the operator on Slack with the draft reply."*
+  > *"OpenClaw, read the reply from Dr. Sarah at Austin Smiles. She asked 'How much would it cost to switch our domain to this?'. Draft a professional reply explaining the $1,500 all-inclusive rollout and request operator approval."*
 
 ---
 
-## 8. OpenCode Go Multi-Model Optimization Cheat Sheet
+## 8. OpenCode Go High-Credit Model Allocation Guide
 
-When working with OpenCode Go on `http://127.0.0.1:4000`, use this reference table to optimize your spend against your $100 and $60 credit balances:
+All tasks are strictly powered by your top credit pools:
 
-| Need | Recommended Model | Credit Balance | Notes |
+| OpenCode Go Model | Credit Pool | Assigned Workforce Roles | Strengths & Capabilities |
 |---|---|---|---|
-| **Everyday coding & bug fixes** | `deepseek-v4.1-flash` | **$100 pool** | Highest capability per dollar; Sonnet 4.6 parity |
-| **Complex architectural schemas** | `glm-5.2` | $60 pool | Opus 4.8 parity for mission-critical specs |
-| **Safety & rollback reviews** | `muse-spark-1.3-contributor` | $60 pool | Independent perspective on database & outbox safety |
-| **Tough concurrency / transaction bugs** | `kimi-k2.7-code` | $60 pool | Specialized in lock contention & race conditions |
-| **High-volume triage & subagent searches** | `mimo-v2.6-flash` | $60 pool ($0.14) | Ultra-fast classifier & reply parser |
-| **Offline batch analysis & summaries** | `beam-free` | **FREE Unlimited** | $0.00 cost for background jobs |
+| **`deepseek-v4.1-flash`** | **$100 Pool** | Claude Code CLI (Lead Engineer), Hermes Agent (Acquisition), OpenClaw (Reply Sentry), Builder Service | Sonnet 4.6 class coding, ultra-low latency, zero hallucination on structured data |
+| **`glm-5.2`** | **$60 Pool** | Codex CLI (System Architect), Antigravity (Design Lead), Complex Objection Handling | Opus 4.8 class deep reasoning, multi-file architecture, high-IQ persuasive copy |
+| **`muse-spark-1.3-contributor`** | **$60 Pool** | Antigravity (Safety Auditor, Viewport QA) | Independent perspective, state verification, edge-case vulnerability detection |
+| **`kimi-k2.7-code`** | **$60 Pool** | Claude Code CLI (Specialist Coder) | Complex asynchronous concurrency, transaction isolation bugs, difficult patches |
+| **`minimax-m3`** | **$60 Pool** | DOM Scraping & Complex Multi-Page Site Fact Extraction | Massive context window for digesting sprawling, legacy multi-page websites |

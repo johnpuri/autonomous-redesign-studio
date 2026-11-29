@@ -17,13 +17,14 @@ This monorepo powers an automated, high-margin **Private Website Concept Studio*
 ## 🤖 Workforce Division of Labor (Who Does What & Which Models)
 
 | Agent Worker | Primary Role | Designated Model | Tool / Environment | Standing Directive & Playbook |
+| Agent Worker | Primary Role | Designated High-Credit Model | Tool / Environment | Standing Directive & Playbook |
 |---|---|---|---|---|
-| **Codex CLI** | **Chief System Architect** | `gpt-6.2-astra` (AgentRouter) / `claude-opus-5` | Codex CLI (Terminal) | Author deliverability specifications, high-level architectures, and zero-link inbox rules. |
-| **Claude Code CLI** | **Full-Stack Implementation Engineer** | `deepseek-v4.1-flash` (OpenCode Go - $100 pool) | Claude Code CLI | Build and maintain Docker Compose, Playwright audit scripts, DB schemas, and microservice runners. |
-| **Antigravity** | **Studio Lead, Designer & Visual QA** | Gemini 2.5 Pro / `glm-5.2` (Opus class) | Antigravity IDE | Author and verify responsive Astro SSG templates, audit 390px mobile viewports, and supervise Sharp stitches. |
-| **OpenCode Go** | **Multi-Model Routing Engine** | Local LiteLLM Proxy (`:4000`) | LiteLLM | Route coding tasks to the $100 DeepSeek pool and reasoning to $60 GLM/Muse pools with $0 cash burn. |
-| **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `mimo-v2.6-flash` ($0.14) / `beam-free` | Hermes CLI | Enforce $75 monthly Apify hard stop; pace 50-place Google Maps batches across metro targets. |
-| **OpenClaw Agent** | **Inbox Sentry & Reply Triage** | `mimo-v2.6-flash` ($0.14) / `beam-free` | OpenClaw Server | Monitor incoming replies, triage sentiment, auto-update suppression ledger, alert operator on Slack/Discord. |
+| **Codex CLI** | **Chief System Architect** | `glm-5.2` (OpenCode Go - $60 pool) / `deepseek-v4.1-flash` | Codex CLI (Terminal via `:4000`) | Author deliverability specifications, high-level architectures, and zero-link inbox rules. |
+| **Claude Code CLI** | **Full-Stack Implementation Engineer** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | Claude Code CLI | Build and maintain Docker Compose, Playwright audit scripts, DB schemas, and microservice runners. |
+| **Antigravity** | **Studio Lead, Designer & Visual QA** | `glm-5.2` (Opus class) / `muse-spark-1.3-contributor` | Antigravity IDE | Author and verify responsive Astro SSG templates, audit 390px mobile viewports, and supervise Sharp stitches. |
+| **OpenCode Go** | **High-Credit Model Routing Engine** | Local LiteLLM Proxy (`:4000`) | LiteLLM | Powers entire fleet using the $100 DeepSeek pool and $60 GLM/Muse/Kimi pools with $0 cash burn. |
+| **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | Hermes CLI | Enforce $75 monthly Apify hard stop; pace 50-place Google Maps batches across metro targets. |
+| **OpenClaw Agent** | **Inbox Sentry & High-IQ Reply Triage** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | OpenClaw Server | Monitor incoming replies, triage sentiment, auto-update suppression ledger, alert operator on Slack/Discord. |
 
 👉 **Read the full operational guides in [`09-AGENT-WORKFORCE-PLAYBOOKS.md`](./09-AGENT-WORKFORCE-PLAYBOOKS.md)**.
 
