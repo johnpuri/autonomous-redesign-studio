@@ -16,15 +16,25 @@ This monorepo powers an automated, high-margin **Private Website Concept Studio*
 
 ## 🤖 Workforce Division of Labor (Who Does What & Which Models)
 
-| Agent Worker | Primary Role | Designated Model | Tool / Environment | Standing Directive & Playbook |
 | Agent Worker | Primary Role | Designated High-Credit Model | Tool / Environment | Standing Directive & Playbook |
 |---|---|---|---|---|
 | **Codex CLI** | **Chief System Architect** | `glm-5.2` (OpenCode Go - $60 pool) / `deepseek-v4.1-flash` | Codex CLI (Terminal via `:4000`) | Author deliverability specifications, high-level architectures, and zero-link inbox rules. |
 | **Claude Code CLI** | **Full-Stack Implementation Engineer** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | Claude Code CLI | Build and maintain Docker Compose, Playwright audit scripts, DB schemas, and microservice runners. |
-| **Antigravity** | **Studio Lead, Designer & Visual QA** | `glm-5.2` (Opus class) / `muse-spark-1.3-contributor` | Antigravity IDE | Author and verify responsive Astro SSG templates, audit 390px mobile viewports, and supervise Sharp stitches. |
+| **Antigravity** | **Studio Lead, Visual QA & Mission Control UI** | **Native Google DeepMind Gemini Model** | Native Antigravity IDE | Author and verify responsive Astro SSG templates, supervise Sharp stitches, and orchestrate the Mission Control UI. |
 | **OpenCode Go** | **High-Credit Model Routing Engine** | Local LiteLLM Proxy (`:4000`) | LiteLLM | Powers entire fleet using the $100 DeepSeek pool and $60 GLM/Muse/Kimi pools with $0 cash burn. |
 | **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | Hermes CLI | Enforce $75 monthly Apify hard stop; pace 50-place Google Maps batches across metro targets. |
 | **OpenClaw Agent** | **Inbox Sentry & High-IQ Reply Triage** | `deepseek-v4.1-flash` (OpenCode Go - **$100 pool**) | OpenClaw Server | Monitor incoming replies, triage sentiment, auto-update suppression ledger, alert operator on Slack/Discord. |
+
+---
+
+## 🎛️ Operator Mission Control UI & Metadata Tracker
+
+Located at `http://localhost:3000/dashboard`, the Mission Control UI provides a single pane of glass for all lead metadata:
+- **`Who to Send` (Drafts):** 1-click review of mobile Before/After comparison images before dispatching Email 1.
+- **`What Already Sent` (Outbox):** Live tracking of delivered screenshot-first emails, zero external links, and sent timestamps.
+- **`Who Responded` (Triage):** Categorized replies (Positive, Question, Opt-Out) with 1-click 14-day token minting and preview sending.
+- **`Who to Follow Up`:** Identifies delivered emails > 3 business days old without replies for threaded follow-ups.
+- **Complete Metadata:** Stores legal business name, E.164 phone, contact email, detected mobile flaw, comparison image path, deal scope ($1,500 – $3,500), preview view count, and fractional Apify cost per lead.
 
 👉 **Read the full operational guides in [`09-AGENT-WORKFORCE-PLAYBOOKS.md`](./09-AGENT-WORKFORCE-PLAYBOOKS.md)**.
 

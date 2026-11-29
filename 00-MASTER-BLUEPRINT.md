@@ -54,10 +54,11 @@ This blueprint powers an automated, high-margin **Private Website-Concept Studio
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │
 ┌──────────────────────────────────────▼──────────────────────────────────────┐
-│                    STAGE 5: OPERATOR RELEASE DESK & QA                      │
-│  • Automated axe-core accessibility audit & viewport overflow check         │
-│  • Human operator conducts 30-second review of comparison image & email copy│
-│  • Cryptographic release ledger records SHA-256 approval hash               │
+│       STAGE 5: OPERATOR MISSION CONTROL UI & METADATA TRACKER                │
+│  • Web Dashboard (:3000/dashboard): Who to Send, Sent, Responded, Follow-Up │
+│  • Visual Inspection: 390px mobile flaw vs modern concept fix review        │
+│  • 1-Click Operations: Dispatch Email 1, Mint 14-Day JWT Link, Suppress     │
+│  • Tracks full metadata, Apify budget consumption, and follow-up schedules  │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │
 ┌──────────────────────────────────────▼──────────────────────────────────────┐

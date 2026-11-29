@@ -13,7 +13,7 @@ Every agent in the workforce is assigned a high-credit model from OpenCode Go to
 |---|---|---|---|---|
 | **Codex CLI** | **Chief System Architect & Security Auditor** | `glm-5.2` (Opus 4.8 class — $60 pool) | `deepseek-v4.1-flash` ($100 pool) | `codex --model glm-5.2` (via `:4000`) |
 | **Claude Code CLI** | **Full-Stack Implementation & Container Engineer** | `deepseek-v4.1-flash` (Sonnet 4.6 class — **$100 pool**) | `kimi-k2.7-code` ($60 pool) | `claude --model deepseek-v4.1-flash` |
-| **Antigravity** | **Studio Lead, Astro Designer & Visual QA** | `glm-5.2` (Opus 4.8 class — $60 pool) | `muse-spark-1.3-contributor` (Opus 4.8 — $60 pool) | Antigravity IDE hooked to `:4000` |
+| **Antigravity** | **Studio Lead, Visual QA & Mission Control UI** | **Native Google DeepMind Gemini Model** | Gemini 2.5 Pro / Flash Native Engine | Native Antigravity Workspace / IDE |
 | **Hermes Agent** | **Acquisition Controller & Apify Budget Guard** | `deepseek-v4.1-flash` (Sonnet 4.6 — **$100 pool**) | `glm-5.2` (Opus 4.8 class — $60 pool) | `hermes run --model deepseek-v4.1-flash` |
 | **OpenClaw Agent** | **Inbox Sentry, Intent Classifier & Objection Handler** | `deepseek-v4.1-flash` (Sonnet 4.6 — **$100 pool**) | `glm-5.2` (Opus 4.8 class — $60 pool) | `openclaw listen --model deepseek-v4.1-flash` |
 | **OpenCode Go** | **Central High-Credit Routing Gateway** | Local LiteLLM Proxy on `127.0.0.1:4000` | Auto-routes across $100 & $60 pools | `litellm --port 4000 --config config.yaml` |
@@ -39,10 +39,10 @@ Every agent in the workforce is assigned a high-credit model from OpenCode Go to
                   ▼                                                      ▼
  ┌─────────────────────────────────┐                    ┌─────────────────────────────────┐
  │ Antigravity                     │ ◄────────────────► │ OpenCode Go Gateway             │
- │ Model: glm-5.2 / muse-spark-1.3 │                    │ (Local Endpoint 127.0.0.1:4000) │
+ │ Model: Native DeepMind Gemini   │                    │ (Local Endpoint 127.0.0.1:4000) │
  │ • Astro SSG Vertical Templates  │                    │ • $100 Pool: DeepSeek V4.1      │
- │ • 390px Mobile Viewport Audits  │                    │ • $60 Pool: GLM-5.2, Muse, Kimi │
- │ • Sharp Comparison Stitcher QA  │                    │ • 0% Downgrade / 100% High-Tier │
+ │ • Mission Control UI Tracker    │                    │ • $60 Pool: GLM-5.2, Muse, Kimi │
+ │ • Sharp Comparison Stitcher QA  │                    │ • Powers Claude, Hermes, OpenClaw│
  └────────────────┬────────────────┘                    └────────────────┬────────────────┘
                   │                                                      │
                   ▼                                                      ▼
@@ -107,11 +107,11 @@ Every agent in the workforce is assigned a high-credit model from OpenCode Go to
 
 ---
 
-## 5. Playbook 3: Antigravity (Studio Lead, Designer & Visual QA)
+## 5. Playbook 3: Antigravity (Studio Lead, Designer & Operator UI Architect)
 
-* **Designated OpenCode Go Models:**
-  - **Design Schemas & Templates:** `glm-5.2` (Opus 4.8 class reasoning from your **$60 Credit Pool**).
-  - **Visual Review & Rollback Safety:** `muse-spark-1.3-contributor` ($60 pool).
+* **Designated Models:**
+  - **Primary Engine:** **Native Google DeepMind Gemini Model (Gemini 2.5 Pro / Flash)**
+  - Runs in the native Antigravity IDE and subagent workspace with zero API credit depletion on OpenCode Go.
 * **Standing Mission:**
   1. Author and refine responsive Astro SSG templates for target verticals:
      - `template-restaurant` (Instant mobile menu, zero pinch-and-zoom).
@@ -120,6 +120,7 @@ Every agent in the workforce is assigned a high-credit model from OpenCode Go to
      - `template-contractor` (24/7 dispatch bar, instant estimate form).
   2. Enforce strict `ConceptSpec` schema validation (zero hallucinated addresses, phones, or hours).
   3. Perform visual regression audits on 390px iPhone viewports and enforce `axe-core` accessibility standards.
+  4. Design, maintain, and supervise the **Operator Mission Control UI** (`http://localhost:3000/dashboard`), ensuring you have full visibility over who to send, what was sent, who responded, and follow-ups.
 * **Strict Operational Boundaries:**
   - All web code must compile via Astro SSG (100% static HTML/CSS, zero runtime JS).
 * **Example Directive:**
@@ -175,3 +176,59 @@ All tasks are strictly powered by your top credit pools:
 | **`muse-spark-1.3-contributor`** | **$60 Pool** | Antigravity (Safety Auditor, Viewport QA) | Independent perspective, state verification, edge-case vulnerability detection |
 | **`kimi-k2.7-code`** | **$60 Pool** | Claude Code CLI (Specialist Coder) | Complex asynchronous concurrency, transaction isolation bugs, difficult patches |
 | **`minimax-m3`** | **$60 Pool** | DOM Scraping & Complex Multi-Page Site Fact Extraction | Massive context window for digesting sprawling, legacy multi-page websites |
+
+---
+
+## 9. Operator Mission Control UI & Full Metadata Tracker
+
+The system includes a dedicated, unified **Operator Mission Control Dashboard** served by `studio-outreach-service` at:
+```
+http://localhost:3000/dashboard (or https://preview.yourdomain.com/dashboard)
+```
+
+### 🎯 4 Core Workflow Views
+The dashboard provides instant, single-click filtering across 4 operational states:
+1. **`WHO TO SEND` (Draft & QA Queue):**
+   - Vetted leads with compiled Astro concepts and stitched Before/After comparison images.
+   - Shows recipient email, verified business phone, detected mobile flaw, and the 1-click **[DISPATCH SCREENSHOT EMAIL]** button.
+2. **`WHAT ALREADY SENT` (Active Outbox Ledger):**
+   - Leads where Email 1 (inline CID image, zero links) was delivered.
+   - Shows exact sent timestamp, delivery status, SMTP message ID, and days elapsed.
+3. **`WHO RESPONDED` (Inbound Reply Triage):**
+   - Business owners who replied to the email.
+   - Categorized by OpenClaw:
+     - 🟢 **Positive ("Yes, send link"):** Shows drafted follow-up with 1-click **[MINT & SEND 14-DAY PREVIEW]** button.
+     - 🟡 **Question ("How much?"):** Shows drafted scope response ($1,500 – $3,500 rollout) for operator signoff.
+     - 🔴 **Opt-Out ("Not interested / Stop"):** Marked suppressed with zero follow-up allowed.
+4. **`WHO TO FOLLOW UP` (Follow-Up Engine):**
+   - Prospects sent Email 1 more than 3 business days ago with no reply.
+   - 1-click **[DISPATCH THREADED FOLLOW-UP]** reminding them of the mobile flaw without sending links until interest is confirmed.
+
+---
+
+### 📊 Full Metadata Schema Tracked per Lead
+
+Every record in PostgreSQL 17 stores complete lifecycle metadata accessible in the UI:
+
+| Metadata Field | Data Type | Description |
+|---|---|---|
+| `id` | `UUID` | Unique primary key |
+| `business_name` | `TEXT` | Legal or operating business name |
+| `domain` | `TEXT` | Canonical root domain (e.g. `austindentistry.com`) |
+| `vertical` | `ENUM` | `dentist`, `restaurant`, `salon`, `contractor`, `auto_repair` |
+| `phone_e164` | `VARCHAR(20)` | E.164 normalized phone number |
+| `contact_email` | `TEXT` | Verified owner or executive contact email |
+| `mobile_flaw` | `TEXT` | Detected flaw (e.g. *Unreadable PDF menu link on phones*) |
+| `flaw_crop_path` | `TEXT` | Local disk path to 390px mobile flaw screenshot |
+| `redesign_crop_path`| `TEXT` | Local disk path to 390px modern Astro redesign screenshot |
+| `comparison_img_path`|`TEXT` | Local disk path to Sharp stitched 840x900 comparison JPEG |
+| `status` | `ENUM` | `SCOUTED`, `CAPTURED`, `BUILT`, `READY_TO_SEND`, `SENT`, `REPLIED`, `FOLLOW_UP_DUE`, `WON`, `SUPPRESSED` |
+| `sent_at` | `TIMESTAMPTZ` | Timestamp when Email 1 was dispatched |
+| `follow_up_due_at`| `TIMESTAMPTZ` | Timestamp when follow-up window opens (Default: `sent_at + 3 days`) |
+| `reply_category` | `ENUM` | `POSITIVE`, `QUESTION`, `NEGATIVE`, `OOO`, `NONE` |
+| `reply_snippet` | `TEXT` | Snippet of latest owner reply text |
+| `preview_token` | `TEXT` | 14-day signed JWT token (minted only on positive reply) |
+| `preview_views` | `INTEGER` | Number of times the business owner opened the preview |
+| `deal_value_usd`| `INTEGER` | Fixed rollout scope ($1,500 – $3,500) |
+| `apify_run_cost` | `DECIMAL(6,4)`| Fractional Apify compute cost spent acquiring this record |
+
