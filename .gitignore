@@ -1,1 +1,7 @@
 .DS_Store
+.env
+temp/
+node_modules/
+__pycache__/
+*.pyc
+output/

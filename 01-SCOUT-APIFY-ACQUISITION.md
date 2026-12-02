@@ -1,142 +1,37 @@
-# 🔍 Scout Agent: Apify Creator Acquisition & Budget Playbook
-**Component:** `Agent 01: Scout & Lead Ingestion`
-**Budget:** $85 / Month Apify Creator Plan
-**Host:** Lenovo Linux Server / Inbound Webhook Listener
+# 🔍 Agent 01: Scout — Apify Creator Plan ($500 Bonus) & Local CSV Acquisition
+**Service:** [`services/scout-service/main.py`](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/services/scout-service/main.py)  
+**Plan Verified:** [Apify Creator Plan](https://apify.com/pricing/creator-plan) (`$1/mo × 6 mos` = `$6` total + **`$500` one-time bonus over 6 months**, `~$83.33/mo` pace)
 
 ---
 
-## 1. Golden Budget Rule: $85 is a Hard Ceiling, Not a Spending Target
+## 1. Critical Apify Creator Plan Rule (Caught in Round 2 Audit)
 
-> [!IMPORTANT]
-> Never automate an unconstrained Apify Actor against your account. Without strict bounds, an Actor crawling deep social profiles or reviews can consume $85 in 48 hours.
+> [!CAUTION]
+> **Third-party Apify Store Actors (`compass/crawler-google-places`) are restricted on the Creator Plan.**  
+> Per Apify's Creator Plan terms, you can **only run your own custom Actors** and **Apify's Universal Actors** (`tools for creators`).
 
-We budget the $85 envelope across four strict allocations:
-
-| Budget Allocation | Monthly Cap | Purpose & Bounds |
+### How We Turn That Into an Advantage
+| Resource Included in Creator Plan | Hard Ceiling | How We Use It Efficiently |
 |---|---|---|
-| **Discovery (Google Maps Scraper)** | **$45.00** | Run small, bounded batches (50–60 places per search) in targeted zip codes. Basic business fields only. |
-| **Contact Fallback (Contact Details Scraper)** | **$20.00** | Run **only** on qualified businesses where the Lenovo local crawler failed to locate an official contact email. |
-| **Calibration & Run Overhead** | **$10.00** | Test runs, actor start fees, and dataset export usage. |
-| **Uncommitted Safety Reserve** | **$10.00** | **Emergency buffer.** Automation hard-stops at $75 committed spend. |
-| **Total** | **$85.00** | **Zero overage permitted.** |
+| **Custom Actor Compute (64 GB RAM, 32 runs)** | `$500` bonus over 6 mos | Fork/wrap [`omkarcloud/google-maps-scraper`](https://github.com/omkarcloud/google-maps-scraper) (subject to license) OR Apify Universal Cheerio as **your own private Actor**. |
+| **30 Datacenter IPs** | Included | Run initial Maps/HTML checks on Datacenter IPs first (`$0` proxy bandwidth burn). |
+| **Google SERP Proxies** | Max `10,000 SERPs/mo` (`$2.50/1k`) | Low-cost discovery queries to collect candidate URLs + place IDs. |
+| **Residential Proxies** | Max `10 GB/mo` (`$8/GB`) | Escalate **only** high-value failed scrapes; block images, fonts, and map tiles so 10GB lasts! |
+| **Apify Unblocker** | Max `10,000 reqs/mo` (`$1.50/1k`) | Reserve for Cloudflare-protected sites if `D4Vinci/Scrapling` fails locally. |
 
 ---
 
-## 2. Choosing and Configuring the Right Apify Actors
+## 2. Days 1–5 Pilot vs. Scaled Discovery
 
-### Actor 1: Google Maps Scraper (e.g., `compass/crawler-google-places`)
-* **Cost Structure:** Typically ~ $4.00 – $6.00 per 1,000 places.
-* **Configuration for Maximum Cost Efficiency (Disabling Bloat):**
-  ```json
-  {
-    "searchStringsArray": [
-      "Italian restaurant in Austin TX",
-      "Nail salon in Austin TX",
-      "Hair salon in Austin TX",
-      "Emergency dentist in Austin TX",
-      "HVAC contractor in Austin TX"
-    ],
-    "maxCrawledPlacesPerSearch": 60,
-    "language": "en",
-    "exportPlaceUrls": true,
-    "scrapeReviews": false,        // CRITICAL: DISABLE REVIEWS TO SAVE 70% TOKENS/COST
-    "scrapeImages": false,         // CRITICAL: DISABLE PHOTOS TO SAVE BANDWIDTH
-    "scrapeQuestions": false,      // OFF
-    "scrapePosts": false,          // OFF
-    "allPlacesNoSearch": false,
-    "maxAutomaticZoomOut": 0
-  }
-  ```
-* **Yield Expectation:** 
-  - 1 run of 60 raw places costs ~$0.25 – $0.35.
-  - After filtering out franchises, no-website listings, and parked domains, expect **15–20 high-fit candidate domains**.
-
-### Actor 2: Contact Details Scraper (Selective Fallback Only)
-* **Crucial Rule:** Do **not** send raw Maps output into the Contact Details Scraper.
-* First, your Lenovo server's internal crawler visits the website homepage, `/contact`, and `/about`.
-* In over 65% of cases, the local script extracts the `info@`, `contact@`, or owner email **for $0.00**.
-* **Only if** a site is high-fit, has a confirmed mobile friction flaw, but hides its email behind complex JS obfuscation, submit that single domain to Apify's Contact Scraper.
+* **Days 1–5 (30-Lead Pilot, `$0–$15` Cap):** Start with manual CSV / [`boring-marketing-skills`](https://github.com/boringmarketer/boring-marketing-skills) (`find-local-clients`) + Universal Cheerio (`25` homepage checks, capped at `$15`) ingested via `POST /ingest/local`.
+* **Month 2+ (Scaled Automation):** Trigger your private custom Actor only after passing the **Pre-Run Budget Guard** (`GET /budget/apify-preflight`), which checks `api.apify.com/v2/users/me/usage/monthly` **before** spending compute (not just inside `/webhooks/apify` after spend).
 
 ---
 
-## 3. Python Lead Acquisition Script (Lenovo Server Runner)
+## 3. Canonical Normalization & 4-Channel Suppression
 
-```python
-# agents/scout_apify.py
-
-import os
-import json
-import requests
-from apify_client import ApifyClient
-
-APIFY_TOKEN = os.getenv("APIFY_TOKEN")
-client = ApifyClient(APIFY_TOKEN)
-
-def run_scout_batch(query: str, max_places: int = 60) -> list:
-    """
-    Execute a bounded Google Maps discovery run via Apify.
-    Strictly enforces limits to preserve the $85 budget.
-    """
-    print(f"🚀 Launching bounded scout run for: '{query}' (Max {max_places} places)...")
-    
-    run_input = {
-        "searchStringsArray": [query],
-        "maxCrawledPlacesPerSearch": max_places,
-        "language": "en",
-        "scrapeReviews": False,
-        "scrapeImages": False,
-        "scrapeQuestions": False,
-        "exportPlaceUrls": True,
-        "maxAutomaticZoomOut": 0,
-    }
-    
-    # Launch Actor: compass/crawler-google-places
-    run = client.actor("compass/crawler-google-places").call(run_input=run_input)
-    
-    dataset_items = client.dataset(run["defaultDatasetId"]).list_items().items
-    print(f"✅ Retrieved {len(dataset_items)} raw places from Apify.")
-    
-    qualified_leads = []
-    for item in dataset_items:
-        website = item.get("website")
-        if not website:
-            continue
-            
-        # Clean canonical domain
-        domain = website.lower().replace("http://", "").replace("https://", "").replace("www.", "").split("/")[0]
-        
-        # Filter out common chains & aggregators
-        if any(chain in domain for chain in ["yelp.com", "facebook.com", "instagram.com", "mcdonalds.com", "supercuts.com"]):
-            continue
-            
-        lead = {
-            "business_name": item.get("title"),
-            "website": website,
-            "canonical_domain": domain,
-            "phone": item.get("phone"),
-            "address": item.get("address"),
-            "city": item.get("city"),
-            "category": item.get("categoryName"),
-            "raw_provenance": run["id"],
-        }
-        qualified_leads.append(lead)
-        
-    print(f"🎯 Qualified {len(qualified_leads)} clean domains ready for mobile audit.")
-    return qualified_leads
-```
-
----
-
-## 4. Spend Tracking & Safety Circuit Breaker
-
-Every 24 hours, Hermes Agent or a scheduled cron script queries the Apify API:
-```bash
-curl -s -H "Authorization: Bearer $APIFY_API_TOKEN" \
-  https://api.apify.com/v2/users/me/usage/monthly
-```
-
-* **If current monthly usage >= $75.00:**
-  1. Trigger Slack/Telegram Alert: *"Apify monthly budget cap reached ($75.00 / $85.00). Halting automated discovery."*
-  2. Set `DISCOVERY_PAUSED = true` in PostgreSQL.
-  3. No new scraper runs can fire until the billing cycle resets on the 1st of the month.
-  4. The studio focuses 100% of its resources on fulfilling replies and closing paid redesign projects from the existing lead backlog.
+Every discovered business enters `organizations` in [`services/orchestrator/init.sql`](file:///Users/johnpuri33/Desktop/John%20Docs/General/Business-Idea/services/orchestrator/init.sql):
+1. Strip `http(s)://`, `www.`, paths, and query strings.
+2. Drop chain/aggregator domains (`yelp.com`, `facebook.com`, `roto-rooter.com`, etc.).
+3. Normalize phone numbers to E.164 (`+15125550123`).
+4. Check `global_suppression` across all 4 keys (`domain`, `email`, `phone_e164`, `place_id`).

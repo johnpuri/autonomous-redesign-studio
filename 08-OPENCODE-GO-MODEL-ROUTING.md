@@ -1,69 +1,88 @@
-# 🧠 OpenCode Go: High-Credit Fleet Multi-Model Routing
-**Infrastructure:** Local LiteLLM Proxy (`http://127.0.0.1:4000`)  
-**Core Strategy:** 100% High-Credit Fleet Allocation (Zero Low-Tier / Free Downgrades)  
-**Credit Balances Utilized:** **$100 Credit Pool** (`deepseek-v4.1-flash`) + **$60 Credit Pool** (`glm-5.2`, `muse-spark-1.3-contributor`, `kimi-k2.7-code`, `minimax-m3`)
+# 🧠 Multi-Model Routing: AgentRouter (`gpt-6.2-sol`) + OpenCode Go
+**Verified Endpoints:**
+- **AgentRouter (`gpt-6.2-sol`):** `https://agentrouter.org/v1` via **Codex CLI** (`wire_api = "responses"`)
+- **OpenCode Go (`qwen3.7-plus`, `qwen3.8-flash`, `glm-5.3`, `kimi-k3.1-pro`):** `https://opencode.ai/zen/go/v1`
+
+**Security Rule:** Store keys only in `~/.zshrc` or `services/orchestrator/.env`. Never hardcode secrets in tracked files.
 
 ---
 
-## 1. Operating Architecture: High-Credit Dominance
+## 1. Verified 5-Model Workforce Matrix (Live-Tested)
 
-Every component of the studio—from system architecture and container engineering to Apify acquisition pacing and inbound email triage—is powered exclusively by your high-credit models in OpenCode Go:
-
-```
-                               OPENCODE GO ENGINE (:4000)
- ┌────────────────────────────────────────────────────────────────────────────────────────┐
- │ LITELLM ROUTING PROXY (http://127.0.0.1:4000/v1)                                       │
- └───────────────────────────┬────────────────────────────────┬───────────────────────────┘
-                             │                                │
- ┌───────────────────────────▼──────────┐         ┌───────────▼───────────────────────────┐
- │ $100 CREDIT POOL                     │         │ $60 CREDIT POOL                       │
- │ • deepseek-v4.1-flash (Sonnet 4.6)   │         │ • glm-5.2 (Opus 4.8 Reasoning)        │
- │                                      │         │ • muse-spark-1.3 (Opus 4.8 Safety)    │
- │ Workhorse for:                       │         │ • kimi-k2.7-code (Specialist Coding)  │
- │ - Claude Code CLI Engineering        │         │ • minimax-m3 (Deep Context Extraction)│
- │ - Hermes Lead Scoring & Pacing       │         │                                       │
- │ - OpenClaw High-IQ Reply Triage      │         │ Workhorse for:                        │
- │ - Astro SSG ConceptSpec Generator    │         │ - Codex CLI System Architecture       │
- │                                      │         │ - Antigravity Template Design & QA    │
- │                                      │         │ - Complex Objection Handling Copy     │
- └──────────────────────────────────────┘         └───────────────────────────────────────┘
-```
-
----
-
-## 2. High-Credit Model Portfolio & Assignments
-
-| Model Identifier | Credit Pool | Benchmark Class | Primary Studio Assignment |
+| Model ID | Provider | CLI / Endpoint | Studio Role |
 |---|---|---|---|
-| **`deepseek-v4.1-flash`** | **$100 Tier** | Claude Sonnet 4.6 | **Lead Engineer & Runtime Workhorse:** Full-stack coding, Playwright captures, Astro SSG builds, Hermes acquisition scoring, and OpenClaw inbound reply parsing. |
-| **`glm-5.2`** | **$60 Tier** | Claude Opus 4.8 | **Chief Architect & Strategic Brain:** Codex CLI architectural blueprints, Antigravity design token specs, high-ticket objection handling copy. |
-| **`muse-spark-1.3-contributor`** | **$60 Tier** | Claude Opus 4.8 | **Independent Safety & QA Auditor:** Viewport regression audits, transaction rollback safety, zero-link deliverability reviews. |
-| **`kimi-k2.7-code`** | **$60 Tier** | Claude Sonnet 4.6 | **Specialist Patch Engineer:** Complex asynchronous concurrency, PostgreSQL transaction contention, browser race conditions. |
-| **`minimax-m3`** | **$60 Tier** | Claude Sonnet 4.6 | **Deep Site Fact Librarian:** Ingests complex, messy, multi-page legacy websites into ground-truth business facts. |
+| **`gpt-6.2-sol`** | **AgentRouter** | `codex exec -m gpt-6.2-sol` (`responses` API) | **Lead Strategist & Architect:** System topology, offer/pricing design, failure-mode reviews. |
+| **`qwen3.8-flash`** | **OpenCode Go** | `https://opencode.ai/zen/go/v1` | **Fast Builder & Transform Engine:** `ConceptSpec` JSON, Astro templates, bulk worker scripts. |
+| **`qwen3.7-plus`** | **OpenCode Go** | `https://opencode.ai/zen/go/v1` | **Copywriter & Triage Specialist:** Revenue-leak outreach emails, reply sentiment, objections. |
+| **`glm-5.3`** | **OpenCode Go** | `https://opencode.ai/zen/go/v1` | **Systems & Security Architect:** Docker/SSRF isolation, SQL schemas, Playwright/Actor design. |
+| **`kimi-k3.1-pro`** | **OpenCode Go** | `https://opencode.ai/zen/go/v1` | **Principal Code & QA Auditor:** Async concurrency bugs, HTML dump QA, selector regressions. |
+| **Gemini 4 Hydrogen** | **Native Antigravity** | Native IDE | **Studio Coordinator & Visual QA:** Orchestrates agents, Mission Control UI, visual proof checks. |
+
+> [!NOTE]
+> **AgentRouter Client Compatibility:** During live testing (`2026-12-02`), **`codex exec -m gpt-6.2-sol`** using `wire_api = "responses"` on `https://agentrouter.org/v1` succeeded cleanly (`OK`), whereas `claude` CLI rejected `gpt-6.2-sol` locally (`unrecognized_model`) and timed out on Anthropic routes. Use **Codex CLI** for `gpt-6.2-sol` via AgentRouter, and **OpenCode Go** for `qwen3.8-flash`, `qwen3.7-plus`, `glm-5.3`, and `kimi-k3.1-pro`.
 
 ---
 
-## 3. Shell Aliases & Environment Configuration
+## 2. Codex CLI + AgentRouter Config (`~/.codex/config.toml`)
 
-Add the following configuration to your `~/.zshrc` to bind your tools to the high-credit OpenCode Go engine:
+```toml
+model = "gpt-6.2-sol"
+model_provider = "AgentRouter"
 
+[model_providers.AgentRouter]
+name = "AgentRouter"
+base_url = "https://agentrouter.org/v1"
+env_key = "CODEX_GATEWAY_API_KEY"
+wire_api = "responses"
+
+[model_providers.AgentRouter.models]
+"gpt-6.2-sol" = { name = "GPT-6.2 Sol" }
+```
+
+In `~/.zshrc`:
 ```bash
-# --- OpenCode Go High-Credit Multi-Model Engine ---
-export ANTHROPIC_BASE_URL="http://127.0.0.1:4000"
-export ANTHROPIC_AUTH_TOKEN="oc_sk_2e1410276421_u0otNUj-OFBRFSvWidQow5FMa259EnzI"
-export OPENAI_BASE_URL="http://127.0.0.1:4000/v1"
-export OPENAI_API_KEY="oc_sk_2e1410276421_u0otNUj-OFBRFSvWidQow5FMa259EnzI"
+export CODEX_GATEWAY_API_KEY="sk-your_agentrouter_key_here"
+export OPENCODE_BASE_URL="https://opencode.ai/zen/go/v1"
+export OPENCODE_API_KEY="oc_sk_your_opencode_go_key_here"
 
-# Core High-Credit Defaults
-export ANTHROPIC_MODEL="deepseek-v4.1-flash"                 # $100 pool default
-export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4.1-flash"       # High-credit subagents
-export CLAUDE_CODE_EFFORT_LEVEL="max"
-export CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT="1"
+# Optional token reduction proxy (60-90% CLI savings)
+# brew install rtk && rtk init --global
+```
 
-# --- Dedicated High-Credit Task Launchers ---
-alias claude-code="claude --model deepseek-v4.1-flash"       # $100 Pool: Everyday Implementation
-alias claude-plan="claude --model glm-5.2"                   # $60 Pool: Opus 4.8 Architecture & Schemas
-alias claude-audit="claude --model muse-spark-1.3-contributor"# $60 Pool: Opus 4.8 Safety/Rollback Review
-alias claude-specialist="claude --model kimi-k2.7-code"      # $60 Pool: Tough Concurrency Bugs
-alias codex-arch="codex --model glm-5.2"                     # $60 Pool: Codex System Architecture
+---
+
+## 3. OpenCode Go Streaming Client Pattern
+
+Always pass `x-opencode-session` and `stream=True` with `max_tokens >= 4000` so reasoning models (`glm-5.3`, `kimi-k3.1-pro`) never time out or exhaust tokens on reasoning before emitting content:
+
+```python
+import json, os, urllib.request
+
+def call_opencode_go(model: str, prompt: str, session_id: str = "studio-worker") -> str:
+    req = urllib.request.Request(
+        f"{os.getenv('OPENCODE_BASE_URL', 'https://opencode.ai/zen/go/v1')}/chat/completions",
+        data=json.dumps({
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": 4000,
+            "temperature": 0.3,
+            "stream": True,
+        }).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {os.environ['OPENCODE_API_KEY']}",
+            "Content-Type": "application/json",
+            "x-opencode-session": session_id,
+            "User-Agent": "OpenCode/1.0",
+        },
+    )
+    chunks = []
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        for raw in resp:
+            line = raw.decode("utf-8", errors="ignore").strip()
+            if not line.startswith("data: ") or line == "data: [DONE]":
+                continue
+            delta = json.loads(line[6:])["choices"][0].get("delta", {})
+            if delta.get("content"):
+                chunks.append(delta["content"])
+    return "".join(chunks)
 ```

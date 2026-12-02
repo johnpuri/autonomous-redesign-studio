@@ -1,7 +1,5 @@
-version: '3.8'
-
 services:
-  # Caddy Reverse Proxy & TLS Ingress
+  # 1. Caddy Reverse Proxy & TLS Ingress
   edge:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -18,7 +16,7 @@ services:
       - outreach-service
       - scout-service
 
-  # Core PostgreSQL Database + pg-boss queue
+  # 2. Core PostgreSQL 17 Database + pg-boss Queue
   db:
     image: postgres:17-alpine
     restart: unless-stopped
@@ -29,11 +27,17 @@ services:
     secrets:
       - pg_password
     volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - /srv/outreach/pgdata:/var/lib/postgresql/data
     networks:
       - core-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outreach_app -d outreach_prod"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
-  # Microservice 1: Scout & Lead Ingestion
+  # 3. Microservice 1: Scout & Lead Ingestion (Apify + Tier-0 Local JSON)
   scout-service:
     build: ../scout-service
     restart: unless-stopped
@@ -42,34 +46,58 @@ services:
       - apify_webhook_secret
     environment:
       - DATABASE_URL=postgres://outreach_app@db:5432/outreach_prod
+      - MONTHLY_BUDGET_LIMIT_USD=${APIFY_MONTHLY_CAP_USD:-75.0}
+      - CAPTURE_SERVICE_URL=http://capture-service:4010
+      - BUILDER_SERVICE_URL=http://builder-service:4020
     networks:
       - edge-net
       - core-net
+      - capture-net
+    depends_on:
+      db:
+        condition: service_healthy
 
-  # Microservice 2: Playwright Mobile Capture Sandbox (Isolated)
+  # 4. Microservice 2: Playwright Mobile Capture Sandbox (ZERO DB creds, SSRF-isolated)
   capture-service:
     build: ../capture-service
     restart: unless-stopped
     ipc: host
+    environment:
+      - PORT=4010
+      - CAPTURES_DIR=/captures
+      - COMPARISONS_DIR=/comparisons
+      - RELEASED_DIR=/released
     volumes:
       - /srv/outreach/private/captures:/captures
       - /srv/outreach/private/comparisons:/comparisons
+      - /srv/outreach/released:/released:ro
     networks:
-      - outbound-only-net # Isolated: no DB or LAN access!
+      - capture-net         # Only reachable by internal orchestrator/scout; NO DB access
+      - outbound-only-net   # Visits untrusted target sites only
 
-  # Microservice 3: Astro SSG Concept Builder
+  # 5. Microservice 3: Astro SSG Concept Builder (OpenCode Go)
   builder-service:
     build: ../builder-service
     restart: unless-stopped
     volumes:
       - /srv/outreach/templates:/templates:ro
       - /srv/outreach/private/builds:/builds
+      - /srv/outreach/released:/released
     environment:
-      - LITELLM_URL=http://172.17.0.1:4000/v1
+      - PORT=4020
+      - DATABASE_URL=postgres://outreach_app@db:5432/outreach_prod
+      - OPENCODE_BASE_URL=${OPENCODE_BASE_URL:-https://opencode.ai/zen/go/v1}
+      - OPENCODE_API_KEY=${OPENCODE_API_KEY}
+      - OPENCODE_MODEL_BUILDER=${OPENCODE_MODEL_BUILDER:-qwen3.8-flash}
+      - CAPTURE_SERVICE_URL=http://capture-service:4010
     networks:
       - core-net
+      - capture-net
+    depends_on:
+      db:
+        condition: service_healthy
 
-  # Microservice 4: Outreach Mailer & Tokenized Preview Gateway
+  # 6. Microservice 4: Outreach Mailer, Dashboard & 14-Day Preview Gateway
   outreach-service:
     build: ../outreach-service
     restart: unless-stopped
@@ -79,15 +107,28 @@ services:
       - /srv/outreach/released:/released:ro
       - /srv/outreach/private/comparisons:/comparisons:ro
     environment:
+      - PORT=3000
       - DATABASE_URL=postgres://outreach_app@db:5432/outreach_prod
+      - SEND_MODE=${SEND_MODE:-draft}
+      - OUTREACH_LINK_POLICY=${OUTREACH_LINK_POLICY:-zero_link}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
+      - SMTP_HOST=${SMTP_HOST:-mail.privateemail.com}
+      - SMTP_PORT=${SMTP_PORT:-465}
+      - SMTP_USER=${SMTP_USER:-hello@customdomain.com}
+      - MAIL_DOMAIN=${MAIL_DOMAIN:-customdomain.com}
     networks:
       - edge-net
       - core-net
+    depends_on:
+      db:
+        condition: service_healthy
 
 networks:
   edge-net:
     driver: bridge
   core-net:
+    internal: true
+  capture-net:
     internal: true
   outbound-only-net:
     driver: bridge
